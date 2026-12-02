@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>Camera Finger Drawing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header><div><h1>Camera Finger Drawing</h1><p>Draw with a finger, stylus, or mouse.</p></div><span id="status" class="status">Camera off</span></header>
+    <section id="stage" class="stage">
+      <video id="video" autoplay muted playsinline webkit-playsinline></video>
+      <canvas id="drawCanvas" aria-label="Drawing surface"></canvas>
+      <div id="placeholder" class="placeholder"><strong>Camera preview</strong><span>Press Start Camera below.</span></div>
+    </section>
+    <section class="toolbar">
+      <button id="cameraBtn" class="primary" type="button">Start Camera</button>
+      <button id="flipBtn" type="button" disabled>Flip Camera</button>
+      <button id="undoBtn" type="button">Undo</button>
+      <button id="clearBtn" type="button">Clear</button>
+      <button id="saveBtn" class="success" type="button">Save Photo</button>
+    </section>
+    <section class="controls">
+      <label>Colour <input id="colour" type="color" value="#ff2d2d"></label>
+      <label class="size">Brush <input id="size" type="range" min="2" max="40" value="8"><output id="sizeOutput">8 px</output></label>
+    </section>
+    <p class="note">Camera access needs HTTPS on phones. Localhost is allowed on Windows for testing.</p>
+  </main>
+  <canvas id="photoCanvas" hidden></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
